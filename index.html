@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unduh Tenglok: cuaca dan CCTV sebelum berangkat</title>
+  <meta name="description" content="Tenglok, aplikasi gratis untuk menengok cuaca dan CCTV di sekitar tujuan sebelum berangkat. Unduh APK Android atau buka versi web.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gaya.css">
+  <meta name="theme-color" content="#ffffff">
+  <script src="tema.js"></script>
+  <script src="pantau.js" defer></script>
+  <link rel="canonical" href="https://unduhtenglok.silsilara.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tenglok">
+  <meta property="og:title" content="Unduh Tenglok: tengok dulu, baru berangkat">
+  <meta property="og:description" content="Cuaca dan CCTV di sekitar tujuan. APK Android dan versi web, gratis tanpa akun.">
+  <meta property="og:url" content="https://unduhtenglok.silsilara.com/">
+  <meta property="og:image" content="https://unduhtenglok.silsilara.com/gambar/pratinjau.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body><main>
+  <header class="aplikasi"><img class="ikon-aplikasi" src="favicon.svg" alt="" width="96" height="96">
+    <div><h1>Tenglok</h1><p class="pengembang">by Silsilara</p><p class="slogan">Tengok Dulu, Baru Berangkat.</p></div>
+    <button id="tombol-tema" class="tombol-tema" type="button" aria-label="Ganti ke mode gelap" title="Ganti ke mode gelap">
+          <svg class="ikon-bulan" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="ikon-matahari" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </header>
+  <div id="pesan-aplikasi" class="pemberitahuan" role="alert" hidden><strong>Anda membuka halaman ini dari <span id="nama-aplikasi"></span>.</strong> Unduhan bisa gagal di sini, jadi buka di browser dulu.
+    <p id="petunjuk-menu">Ketuk menu titik tiga, lalu pilih Buka di browser.</p>
+    <div class="tombol-unduh"><a id="tombol-buka-browser" class="tombol utama" hidden>Buka di browser</a><button id="salin-aplikasi" class="tombol kedua" type="button">Salin tautan</button></div></div>
+  <dl class="statistik"><div><dt>Versi</dt><dd class="versi-teks">1.0.0</dd></div><div><dt>Ukuran</dt><dd id="info-ukuran">3,6 MB</dd></div><div><dt>Android</dt><dd>8.0+</dd></div><div><dt>Harga</dt><dd>Gratis</dd></div></dl>
+  <div id="pesan-iphone" class="pemberitahuan" hidden><strong>Belum ada aplikasi untuk iPhone dan iPad.</strong> Pakai versi web lewat tombol di bawah.</div>
+  <div class="unduh"><div class="tombol-unduh"><a id="tombol-apk" class="tombol utama" rel="noopener" href="https://drive.google.com/file/d/1sHGgtxIy19_fWGaM65It2zMsLeVSdU5X/view">Unduh APK <span class="versi-teks">1.0.0</span></a><a id="tombol-web" class="tombol kedua" href="https://tenglok.silsilara.com/">Buka versi web</a></div>
+    <p class="kecil catatan-unduh"><span id="info-tanggal"></span> APK diunduh dari Google Drive. Bila muncul peringatan pemindaian virus, ketuk <strong>Tetap download</strong> (<em>Download anyway</em>).</p>
+    <div id="kartu-qr" class="kartu kartu-qr" hidden><img src="gambar/qr.svg" alt="Kode QR halaman ini" width="132" height="132"><div><strong>Membuka dari komputer?</strong><p>Pindai kode ini dengan HP Android, lalu ketuk Unduh APK.</p></div></div></div>
+  <div class="bagikan"><span class="kecil">Bagikan:</span><a class="tombol kecil-tombol" href="https://wa.me/?text=Tengok%20cuaca%20dan%20CCTV%20sebelum%20berangkat%20pakai%20Tenglok%3A%20https%3A%2F%2Funduhtenglok.silsilara.com%2F" rel="noopener">WhatsApp</a><button id="bagikan-salin" class="tombol kecil-tombol" type="button">Salin tautan</button><span id="bagikan-status" class="kecil" role="status"></span></div>
+  <section><h2>Tampilan aplikasi</h2><div class="layar"><img src="gambar/1-beranda.webp" alt="Beranda dengan peta, cuaca, dan daftar tempat" width="390" height="844"><img src="gambar/2-lokasi.webp" alt="Cuaca, CCTV, dan jarak ke tujuan dengan mobil atau motor" width="390" height="844"><img src="gambar/3-tol.webp" alt="CCTV dan cuaca di ruas tol" width="390" height="844"><img src="gambar/4-sekitar.webp" alt="Wisata dan kuliner sekitar tujuan beserta jaraknya" width="390" height="844"></div></section>
+  <section><h2>Tentang aplikasi</h2><div class="kartu"><ul>
+    <li><strong>Cuaca tujuan</strong> sekarang dan beberapa jam ke depan.</li>
+    <li><strong>CCTV publik di sekitarnya</strong>, di Jogja, Jakarta, Bandung, Semarang, Magelang, Mataram, Banda Aceh, dan Tasikmalaya.</li>
+    <li><strong>Jarak dari posisi Anda</strong> dengan mobil atau motor, belum menghitung macet.</li>
+    <li><strong>Wisata sekitar tujuan</strong>, dan kuliner khusus di Jogja.</li>
+    <li><strong>Mudik lewat tol</strong> dari Jakarta ke Semarang, Bandung, dan Surabaya, juga arah baliknya.</li>
+    <li><strong>Tanpa akun</strong> dan tanpa iklan.</li></ul>
+    <p class="kecil">CCTV milik instansi dan pengelola jalan masing-masing. Tidak semua kamera selalu menyala, dan Tenglok bukan aplikasi resmi mereka.</p></div></section>
+  <section><h2>Cara memasang di HP Android</h2><ol class="langkah">
+    <li>Ketuk <strong>Unduh APK</strong>. Google Drive terbuka; ketuk tombol unduh, lalu <strong>Tetap download</strong> bila diminta.</li>
+    <li>Buka berkas APK <strong>Tenglok</strong> dari notifikasi atau folder Download.</li>
+    <li>Bila HP belum mengizinkan, ketuk <strong>Setelan</strong>, nyalakan <strong>Izinkan dari sumber ini</strong>, lalu kembali.</li>
+    <li>Ketuk <strong>Instal</strong>. Play Protect bisa memberi peringatan karena Tenglok tidak dipasang lewat Play Store.</li></ol></section>
+  <section><h2>Pertanyaan umum</h2>
+    <details><summary>Bagaimana cara memperbarui?</summary><p>Tenglok memberi tahu di beranda bila ada versi baru. Unduh dari halaman ini, lalu pasang di atas versi lama tanpa menghapusnya.</p></details>
+    <details><summary>Apakah aman dipasang?</summary><p>APK ini memakai kunci resmi Tenglok. Unduh hanya lewat halaman ini, bukan dari berkas yang diteruskan orang lain.</p></details>
+    <details id="cek-asli" hidden><summary>Bagaimana memastikan berkas APK saya asli?</summary><p>Cocokkan sidik jari SHA-256 berkas Anda dengan yang ini. Satu huruf saja berbeda berarti berkasnya bukan versi <span class="versi-teks">1.0.0</span> dari kami.</p>
+      <p id="info-sha" class="sidik"></p><button id="salin-sha" class="tombol kecil-tombol" type="button">Salin sidik jari</button>
+      <p class="kecil">Di Windows, buka PowerShell di folder berkasnya, lalu jalankan <code>Get-FileHash</code> diikuti nama berkas. Di HP, pakai aplikasi pengelola berkas yang bisa menampilkan SHA-256.</p></details>
+    <details><summary>Kenapa ada CCTV yang tidak menyala?</summary><p>Video datang langsung dari penyedianya. Kamera atau servernya bisa sedang mati atau sibuk. Coba CCTV lain di sekitarnya.</p></details>
+    <details><summary>Pemasangan gagal?</summary><p>Bila pernah memasang Tenglok versi uji, hapus dulu versi itu. Tempat tersimpan di versi uji ikut terhapus.</p></details></section>
+  <section id="dukung"><h2>Dukung Tenglok</h2>
+    <div class="kartu"><p>Tenglok gratis dan tanpa iklan. Kalau terbantu, Anda bisa ikut membiayai pengembangannya.</p>
+    <a class="tombol kecil-tombol" href="https://trakteer.id/tenglok/tip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 10h1.5a2.5 2.5 0 0 1 0 6H17M8 3v3M12.5 3v3"/></svg>Traktir lewat Trakteer</a></div></section>
+  <footer>© 2026 Risyad Abdala Ramadhan. Hak cipta dilindungi. · <a href="https://github.com/masrisyad">GitHub</a> · <a href="https://www.linkedin.com/in/risyadabdalaramadhan/">LinkedIn</a></footer>
+</main>
+<script>
+const HALAMAN = 'https://unduhtenglok.silsilara.com/', $ = id => document.getElementById(id), ua = navigator.userAgent
+fetch('https://tenglok.silsilara.com/versi.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(v => {
+  if (!v || !String(v.url).startsWith('https://drive.google.com/')) return
+  document.querySelectorAll('.versi-teks').forEach(e => { e.textContent = v.versionName })
+  $('tombol-apk').href = v.url; $('info-ukuran').textContent = v.ukuran; if (/^[0-9a-f]{64}$/.test(v.sha256)) { $('info-sha').textContent = v.sha256; $('cek-asli').hidden = false }
+  $('info-tanggal').textContent = 'Diperbarui ' + new Date(v.tanggal + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + '.'
+}).catch(() => {})
+const iphone = /iPhone|iPad|iPod/i.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1, android = /Android/i.test(ua)
+const salin = async e => { try { await navigator.clipboard.writeText(HALAMAN); e.textContent = 'Tautan disalin' } catch { e.textContent = HALAMAN } }
+const dalam = [['Instagram', /Instagram/], ['Threads', /Barcelona/], ['Facebook', /FBAN|FBAV|FB_IAB|FBIOS/], ['TikTok', /musical_ly|BytedanceWebview|TikTok/i], ['LINE', /\bLine\//], ['LinkedIn', /LinkedInApp/]].find(([, p]) => p.test(ua))?.[0]
+if (dalam) {
+  $('nama-aplikasi').textContent = dalam; $('pesan-aplikasi').hidden = false; $('salin-aplikasi').onclick = e => salin(e.target)
+  if (android) { const b = $('tombol-buka-browser'); b.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;end'; b.hidden = false }
+}
+if (iphone) {
+  $('pesan-iphone').hidden = Boolean(dalam); $('tombol-apk').classList.replace('utama', 'kedua'); $('tombol-web').classList.replace('kedua', 'utama'); $('tombol-web').parentElement.prepend($('tombol-web'))
+} else if (!android) $('kartu-qr').hidden = false
+$('salin-sha').onclick = async e => { try { await navigator.clipboard.writeText($('info-sha').textContent); e.target.textContent = 'Sidik jari disalin' } catch { getSelection().selectAllChildren($('info-sha')) } }
+$('bagikan-salin').onclick = () => salin($('bagikan-status'))
+</script></body></html>
