@@ -28,6 +28,19 @@ body {
   background: var(--latar);
   color: var(--teks);
   font: 16px/1.65 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-tap-highlight-color: transparent; /* tanpa kotak biru bawaan browser saat disentuh di HP */
+}
+/* Tanda sentuh pengganti; ketukan cepat tidak ikut memblok teks. */
+.tombol,
+.tombol-tema,
+summary {
+  -webkit-user-select: none;
+  user-select: none;
+}
+a:active,
+button:active,
+summary:active {
+  opacity: 0.65;
 }
 main {
   max-width: 44rem;
