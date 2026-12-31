@@ -11,6 +11,9 @@
   <script src="tema.js"></script>
   <script src="pantau.js" defer></script>
   <link rel="canonical" href="https://unduhtenglok.silsilara.com/">
+  <link rel="alternate" hreflang="id" href="https://unduhtenglok.silsilara.com/">
+  <link rel="alternate" hreflang="en" href="https://unduhtenglok.silsilara.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://unduhtenglok.silsilara.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tenglok">
   <meta property="og:title" content="Unduh Tenglok: tengok dulu, baru berangkat">
@@ -29,6 +32,7 @@
           <svg class="ikon-bulan" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="ikon-matahari" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
+    <a class="tombol-tema tombol-bahasa" href="en/" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English">EN</a>
       </header>
   <div id="pesan-aplikasi" class="pemberitahuan" role="alert" hidden><strong>Anda membuka halaman ini dari <span id="nama-aplikasi"></span>.</strong> Unduhan bisa gagal di sini, jadi buka di browser dulu.
     <p id="petunjuk-menu">Ketuk menu titik tiga, lalu pilih Buka di browser.</p>
@@ -66,24 +70,4 @@
     <a class="tombol kecil-tombol" href="https://trakteer.id/tenglok/tip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 10h1.5a2.5 2.5 0 0 1 0 6H17M8 3v3M12.5 3v3"/></svg>Traktir lewat Trakteer</a></div></section>
   <footer>© 2026 Risyad Abdala Ramadhan. Hak cipta dilindungi. · <a href="https://github.com/masrisyad">GitHub</a> · <a href="https://www.linkedin.com/in/risyadabdalaramadhan/">LinkedIn</a></footer>
 </main>
-<script>
-const HALAMAN = 'https://unduhtenglok.silsilara.com/', $ = id => document.getElementById(id), ua = navigator.userAgent
-fetch('https://tenglok.silsilara.com/versi.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(v => {
-  if (!v || !String(v.url).startsWith('https://drive.google.com/')) return
-  document.querySelectorAll('.versi-teks').forEach(e => { e.textContent = v.versionName })
-  $('tombol-apk').href = v.url; $('info-ukuran').textContent = v.ukuran; if (/^[0-9a-f]{64}$/.test(v.sha256)) { $('info-sha').textContent = v.sha256; $('cek-asli').hidden = false }
-  $('info-tanggal').textContent = 'Diperbarui ' + new Date(v.tanggal + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + '.'
-}).catch(() => {})
-const iphone = /iPhone|iPad|iPod/i.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1, android = /Android/i.test(ua)
-const salin = async e => { try { await navigator.clipboard.writeText(HALAMAN); e.textContent = 'Tautan disalin' } catch { e.textContent = HALAMAN } }
-const dalam = [['Instagram', /Instagram/], ['Threads', /Barcelona/], ['Facebook', /FBAN|FBAV|FB_IAB|FBIOS/], ['TikTok', /musical_ly|BytedanceWebview|TikTok/i], ['LINE', /\bLine\//], ['LinkedIn', /LinkedInApp/]].find(([, p]) => p.test(ua))?.[0]
-if (dalam) {
-  $('nama-aplikasi').textContent = dalam; $('pesan-aplikasi').hidden = false; $('salin-aplikasi').onclick = e => salin(e.target)
-  if (android) { const b = $('tombol-buka-browser'); b.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;end'; b.hidden = false }
-}
-if (iphone) {
-  $('pesan-iphone').hidden = Boolean(dalam); $('tombol-apk').classList.replace('utama', 'kedua'); $('tombol-web').classList.replace('kedua', 'utama'); $('tombol-web').parentElement.prepend($('tombol-web'))
-} else if (!android) $('kartu-qr').hidden = false
-$('salin-sha').onclick = async e => { try { await navigator.clipboard.writeText($('info-sha').textContent); e.target.textContent = 'Sidik jari disalin' } catch { getSelection().selectAllChildren($('info-sha')) } }
-$('bagikan-salin').onclick = () => salin($('bagikan-status'))
-</script></body></html>
+<script src="unduh.js"></script></body></html>

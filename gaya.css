@@ -95,6 +95,15 @@ ul {
   color: var(--teks);
   cursor: pointer;
 }
+.tombol-bahasa {
+  top: 3.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.aplikasi {
+  min-height: 6rem;
+}
 .tombol-tema:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--aksen) 50%, transparent);
   outline-offset: 2px;

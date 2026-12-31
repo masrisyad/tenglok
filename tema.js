@@ -9,7 +9,8 @@
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'gelap' ? '#17113f' : '#ffffff')
     const tombol = document.getElementById('tombol-tema')
     if (tombol) {
-      const label = tema === 'gelap' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'
+      const en = akar.lang === 'en'
+      const label = tema === 'gelap' ? (en ? 'Switch to light mode' : 'Ganti ke mode terang') : en ? 'Switch to dark mode' : 'Ganti ke mode gelap'
       tombol.setAttribute('aria-label', label)
       tombol.title = label
     }
